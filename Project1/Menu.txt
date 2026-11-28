@@ -1,0 +1,40 @@
+Image Menu
+Change Image  0
+Adjustments  -1
+	Adjustments Menu  -1
+	Negative  3
+	Change Brightness  4
+	Threshold  5
+	Stretch Contrast  7
+	Intensity Clip  21
+Transform  -1
+	Transform Menu  -1
+	Flip  -1
+		Flip Menu  -1
+		Vertical Flip  1
+		Horizontal Flip  2
+	Rotate  -1
+		Rotate Menu  -1
+		Rotate Clockwise  10
+		Rotate Anticlockwise  11
+	Scale  12
+	Resize  22
+	Crop  13
+Filters  -1
+	Filters Menu  -1
+	Median Filter  18
+	Max Filter  25
+	Min Filter  26
+	Spatial Filter  24
+Combine  -1
+	Combine Menu  -1
+	Horizontal Combine  14
+	Vertical Combine  15
+	Blend  16
+	Subtract  23
+	Cross Fade  27
+Analysis  -1
+	Analysis Menu  -1
+	Similarity  28
+	Classify  29
+Exit  99
