@@ -619,18 +619,21 @@ int askNeighborhood()
     do {
         cout << "\nEnter neighborhood size (odd number): ";
         cin >> size;
-        if (size < 1 || size % 2 == 0)
-            cout << "\nMUST BE ODD";
+        if (size % 2 == 0)
+            cout << "\nMUST BE DIFFERENT FROM EVERYONE ELSE! MUST BE ODD!";
+        else if (size < 1)
+            cout << "GREATER THAN 1";
     } while (size < 1 || size % 2 == 0);
+
     return size;
 }
 
-void loadFromUser(ImageV& I, string prompt)
+void loadFromUser(ImageV& I, string req)
 {
     int check;
     do {
         string name;
-        cout << prompt;
+        cout << req;
         cin >> name;
         check = I.loadImage(name);
         if (check == -1)
@@ -645,26 +648,6 @@ void loadFromUser(ImageV& I, string prompt)
 int main() {
     // The main function will present all the functions to the user
     // as a menu driven application
-
-
-    // Following temporary code is for testing individual functions
-    // and will be deleted in the final version
-
-    //ImageV ImgA[3];
-
-    //ImgA[0].loadImage("img.pgm");
-    //ImgA[1].loadImage("pepper.pgm");
-    //ImgA[0].Blend(ImgA[1],ImgA[2],0.5);
-    //ImgA[0].saveImage("result.pgm");
-
-    //return 0;
-    //ImgA[1].loadImage("pepper.pgm");
-    //for (int i = 0; i < 10; i++)
-    //    ImgA[0].SpatialFilter(FilterMask);
-
-    //ImgA[0].saveImage("result.pgm");
-
-    //return 0;
 
     ImageV Img, Add, Res;
     int choice = 0;
@@ -863,9 +846,7 @@ int main() {
                 cin >> nr >> nc;
                 if (nr < 1 || nc < 1)
                     cout << "\nMUST BE AT LEAST 1";
-                else if (nr > 10000 || nc > 10000)
-                    cout << "\nTOO BIG!";
-            } while (nr < 1 || nc < 1 || nr > 10000 || nc > 10000);
+            } while (nr < 1 || nc < 1);
 
             Img.Resize(nr, nc);
             Img.saveImage("Result.pgm");
