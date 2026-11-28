@@ -403,12 +403,33 @@ struct ImageV {
         // Apply the given special filter on this image at row i column j
         double S = 0;
 
+        int size = FilterMask.size();
+        int k = size / 2;
+
+        for (int a = 0, r = i - k; r <= i + k; r++, a++)
+            for (int b = 0, c = j - k; c <= j + k; c++, b++)
+                if (InRange(r, c))
+                    S += ImageData[r][c] * FilterMask[a][b];
+
+        if (S > MaxGray)
+            S = MaxGray;
+        else if (S < 0)
+            S = 0;
+
         return (int)S;
     }
 
 
     void SpatialFilter(vector<vector<double>> FilterMask) {
         // Apply the given special filter on this image
+
+        vector<vector<int>> I = vector<vector<int>>(Rows, vector<int>(Columns));
+
+        for (int r = 0; r < Rows;r++)
+            for (int c = 0; c < Columns;c++)
+                I[r][c] = ApplyFilter(FilterMask, r, c);
+
+        ImageData = I;
     }
 
     void H_Cat(ImageV& Second) {
@@ -631,17 +652,6 @@ int main() {
 
     //ImageV ImgA[3];
 
-    //vector<vector<double>> FilterMask = vector<vector<double>>(3, vector<double>(3));
-    //FilterMask[0][0] = 1.0 / 9;
-    //FilterMask[0][1] = 1.0 / 9;
-    //FilterMask[0][2] = 1.0 / 9;
-    //FilterMask[1][0] = 1.0 / 9;
-    //FilterMask[1][1] = 1.0 / 9;
-    //FilterMask[1][2] = 1.0 / 9;
-    //FilterMask[2][0] = 1.0 / 9;
-    //FilterMask[2][1] = 1.0 / 9;
-    //FilterMask[2][2] = 1.0 / 9;
-    //
     //ImgA[0].loadImage("img.pgm");
     //ImgA[1].loadImage("pepper.pgm");
     //ImgA[0].Blend(ImgA[1],ImgA[2],0.5);
@@ -868,13 +878,18 @@ int main() {
         }
         else if (choice == 24)
         {
-            vector<vector<double>> mask(3, vector<double>(3));
-            cout << "\nEnter the 9 values of the 3x3 filter mask (row by row): ";
-            for (int i = 0; i < 3; i++)
-                for (int j = 0; j < 3; j++)
-                    cin >> mask[i][j];
+            vector<vector<double>> FilterMask = vector<vector<double>>(3, vector<double>(3));
+            FilterMask[0][0] = 1.0 / 9;
+            FilterMask[0][1] = 1.0 / 9;
+            FilterMask[0][2] = 1.0 / 9;
+            FilterMask[1][0] = 1.0 / 9;
+            FilterMask[1][1] = 1.0 / 9;
+            FilterMask[1][2] = 1.0 / 9;
+            FilterMask[2][0] = 1.0 / 9;
+            FilterMask[2][1] = 1.0 / 9;
+            FilterMask[2][2] = 1.0 / 9;
 
-            Img.SpatialFilter(mask);
+            Img.SpatialFilter(FilterMask);
             Img.saveImage("Result.pgm");
         }
         else if (choice == 25)
@@ -889,7 +904,7 @@ int main() {
         }
         else if (choice == 27)
         {
-            string path;
+            //string path;
             double step;
             loadFromUser(Add, "\nEnter Image name to fade into: ");
             do {
@@ -899,10 +914,10 @@ int main() {
                     cout << "\nINVALID STEP";
             } while (step <= 0 || step > 1);
 
-            cout << "\nEnter output path (0 for current folder): ";
-            cin >> path;
-            if (path == "0")
-                path = "";
+            //cout << "\nEnter output path (0 for current folder): ";
+            //cin >> path;
+            //if (path == "0")
+              //  path = "";
 
             Img.CrossFade(Add, step);//, path);
         }
