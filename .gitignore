@@ -429,3 +429,4 @@ FodyWeavers.xsd
 *.vcxproj.user
 
 Project1/CrossFade
+Project1/Result.pgm
