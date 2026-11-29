@@ -2,6 +2,7 @@
 #include<fstream>
 #include<string>
 #include<vector>
+#include<cmath>
 #include "menu.h"
 
 using namespace std;
@@ -512,6 +513,12 @@ struct ImageV {
         // Dont forget to resize the second image to have the same size as this image
         Second.Resize(Rows, Columns);
 
+        Target.ImageLoaded = true;
+        Target.Rows = Rows;
+        Target.Columns = Columns;
+        Target.ImageData = ImageData;
+        Target.MaxGray = MaxGray;
+
         for (int r = 0; r < Rows; r++)
             for (int c = 0; c < Columns; c++)
             {
@@ -519,10 +526,7 @@ struct ImageV {
                 if (Target.ImageData[r][c] > 255)
                     Target.ImageData[r][c] = 255;
             }
-        Target.ImageLoaded = true;
-        Target.Rows = Rows;
-        Target.Columns = Columns;
-        Target.MaxGray = MaxGray;
+
 
         return 0;
     }
@@ -588,11 +592,11 @@ struct ImageV {
     void Subtract(ImageV& Second) {
         // Subtract Second Image from this image
 
-        Resize(Rows, Columns);
+        Second.Resize(Rows, Columns);
         for (int r = 0; r < Rows; r++)
             for (int c = 0; c < Columns; c++)
             {
-                ImageData[r][c] = Second.ImageData[r][c] - ImageData[r][c];
+                ImageData[r][c] = ImageData[r][c] - Second.ImageData[r][c];
                 if (ImageData[r][c] < 0)
                     ImageData[r][c] = 0;
             }
