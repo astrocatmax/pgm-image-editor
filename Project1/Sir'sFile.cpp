@@ -591,12 +591,32 @@ struct ImageV {
         Resize(Rows, Columns);
         for (int r = 0; r < Rows; r++)
             for (int c = 0; c < Columns; c++)
+            {
                 ImageData[r][c] = Second.ImageData[r][c] - ImageData[r][c];
+                if (ImageData[r][c] < 0)
+                    ImageData[r][c] = 0;
+            }
+
     }
 
-    double Similarity(ImageV& Tamplate) {
+    double Similarity(ImageV& Template) {
         //Compute similarity (cosine) between the template and this image
-        double ANS = 0;
+        double ANS = 0, dot = 0, normA = 0, normB = 0;
+
+        Template.Resize(Rows, Columns);
+
+        for (int r = 0; r < Rows; r++)
+            for (int c = 0; c < Columns; c++)
+            {
+                dot += ImageData[r][c] * Template.ImageData[r][c];
+                normA += ImageData[r][c] * ImageData[r][c];
+                normB += Template.ImageData[r][c] * Template.ImageData[r][c];
+            }
+
+        if (normA <= 0 || normB <= 0)
+            return 0.0;
+        else
+            ANS = dot / (sqrt(normA) * sqrt(normB));
 
         return ANS;
     }
@@ -605,8 +625,24 @@ struct ImageV {
         // Assume that the function will be used only for a frontal mugshort
         // This function will subtract an average image from the main image
         // and then compute cosine similarity of resulting image with a reference 
-        //template image of a male. The image will be classified as a male is similarity 
+        // template image of a male. The image will be classified as a male is similarity 
         // value is large enough
+
+        AVE.Resize(Rows, Columns);
+        Template.Resize(Rows, Columns);
+
+        ImageV I;
+        I.Rows = Rows;
+        I.Columns = Columns;
+        I.ImageData = ImageData;
+        I.MaxGray = MaxGray;
+
+        for (int r = 0; r < Rows; r++)
+            for (int c = 0; c < Columns; c++)
+                I.ImageData[r][c] = ImageData[r][c] - AVE.ImageData[r][c];
+
+        if (Template.Similarity(I) > 0)
+            return 1;
 
         return 0;
     }
@@ -620,7 +656,7 @@ int askNeighborhood()
         cout << "\nEnter neighborhood size (odd number): ";
         cin >> size;
         if (size % 2 == 0)
-            cout << "\nMUST BE DIFFERENT FROM EVERYONE ELSE! MUST BE ODD!";
+            cout << "\nBE THE ODD ONE OUT!";
         else if (size < 1)
             cout << "GREATER THAN 1";
     } while (size < 1 || size % 2 == 0);
