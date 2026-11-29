@@ -125,8 +125,8 @@ struct ImageV {
 
                 if (ImageData[r][c] < 0)
                     ImageData[r][c] = 0;
-                else if (ImageData[r][c] > 255)
-                    ImageData[r][c] = 255;
+                else if (ImageData[r][c] > MaxGray)
+                    ImageData[r][c] = MaxGray;
             }
 
         return;
@@ -523,8 +523,8 @@ struct ImageV {
             for (int c = 0; c < Columns; c++)
             {
                 Target.ImageData[r][c] = (Alpha * ImageData[r][c]) + ((1 - Alpha) * Second.ImageData[r][c]);
-                if (Target.ImageData[r][c] > 255)
-                    Target.ImageData[r][c] = 255;
+                if (Target.ImageData[r][c] > MaxGray)
+                    Target.ImageData[r][c] = MaxGray;
             }
 
 
