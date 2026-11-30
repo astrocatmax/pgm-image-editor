@@ -716,8 +716,7 @@ int main() {
         }
         else if (choice == 4)
         {
-            double mul;
-            int plus;
+            double mul, plus;
             do {
                 cout << "\nEnter multiplying factor (0 or more): ";
                 cin >> mul;
