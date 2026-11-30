@@ -797,13 +797,8 @@ int main() {
                 cout << "\nEnter Ratio for resizing: ";
                 cin >> n;
                 if (n <= 0)
-                    cout << "\nBE POSITIVE. PUSH NEGATIVITY AWAY!";
-                else if ((int)(n * Img.Rows) > 10000 || (int)(n * Img.Columns) > 10000)
-                    cout << "\nTOO BIG!";
-                else if ((int)(n * Img.Rows) < 1 || (int)(n * Img.Columns) < 1)
-                    cout << "\nTOO SMALL!";
-            } while (n <= 0 || (int)(n * Img.Rows) > 10000 || (int)(n * Img.Columns) > 10000
-                || (int)(n * Img.Rows) < 1 || (int)(n * Img.Columns) < 1);
+                  cout << "\nBE POSITIVE. PUSH NEGATIVITY AWAY!";
+            } while (n <= 0);
 
             Img.Scale(n);
             Img.saveImage("Result.pgm");
@@ -880,6 +875,9 @@ int main() {
         else if (choice == 22)
         {
             int nr, nc;
+            cout << "\nCurrent Rows: " << Img.Rows;
+            cout << "\nCurrent Columns: " << Img.Columns;
+
             do {
                 cout << "\nEnter new number of rows and columns: ";
                 cin >> nr >> nc;
